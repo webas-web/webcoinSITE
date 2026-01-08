@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEBCOIN | Winter Crypto Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Orbitron:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-w">W</span>
+                <span class="logo-text">WEBCOIN</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active"><i class="fas fa-home"></i> Главная</a>
+                <a href="#clicker" class="nav-link"><i class="fas fa-bolt"></i> Кликер</a>
+                <a href="#shop" class="nav-link"><i class="fas fa-shopping-cart"></i> Магазин</a>
+                <a href="#games" class="nav-link"><i class="fas fa-gamepad"></i> Игры</a>
+                <a href="#stats" class="nav-link"><i class="fas fa-chart-line"></i> Статистика</a>
+                <a href="#profile" class="nav-link"><i class="fas fa-user"></i> Профиль</a>
+            </div>
+            <div class="user-panel">
+                <div class="balance-display">
+                    <span class="balance-item">
+                        <i class="fas fa-coins"></i>
+                        <span id="webcoin-balance">0.00</span> WEB
+                    </span>
+                    <span class="balance-item">
+                        <i class="fas fa-gem"></i>
+                        <span id="diamond-balance">0</span> 💎
+                    </span>
+                </div>
+                <button class="telegram-btn" onclick="openTelegramBot()">
+                    <i class="fab fa-telegram"></i> Открыть бота
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <div class="winter-animation">
+                    <div class="snowflake">❄️</div>
+                    <div class="snowflake">❄️</div>
+                    <div class="snowflake">❄️</div>
+                </div>
+                <h1 class="hero-title">W<span class="w-rotate">E</span>BCOIN</h1>
+                <h2 class="hero-subtitle">Зимняя крипто-биржа 2026</h2>
+                <p class="hero-description">
+                    Зарабатывайте WEBCOIN кликами, покупайте зимние NFT, играйте в мини-игры<br>
+                    и получайте реальную прибыль!
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <h3 id="total-users">10,543</h3>
+                            <p>Игроков онлайн</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-coins"></i>
+                        <div>
+                            <h3 id="total-coins">2,456,789</h3>
+                            <p>WEBCOIN в обороте</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <div>
+                            <h3>0.0023₽</h3>
+                            <p>Курс WEBCOIN</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="scrollToSection('clicker')">
+                        <i class="fas fa-play"></i> Начать зарабатывать
+                    </button>
+                    <button class="btn-secondary" onclick="openTelegramBot()">
+                        <i class="fab fa-telegram"></i> Telegram бот
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clicker Game -->
+        <section id="clicker" class="clicker-section">
+            <div class="section-header">
+                <h2><i class="fas fa-bolt"></i> Зимний Кликер</h2>
+                <p>Кликайте и зарабатывайте WEBCOIN каждый раз!</p>
+            </div>
+            <div class="clicker-container">
+                <div class="clicker-display">
+                    <div class="clicker-stats">
+                        <div class="stat">
+                            <span>Кликов сегодня:</span>
+                            <span id="daily-clicks">0</span>
+                        </div>
+                        <div class="stat">
+                            <span>Всего кликов:</span>
+                            <span id="total-clicks">0</span>
+                        </div>
+                        <div class="stat">
+                            <span>Награда за клик:</span>
+                            <span>0.15 WEB</span>
+                        </div>
+                    </div>
+                    <div class="clicker-button-container">
+                        <button class="clicker-button" onclick="handleClick()" id="click-btn">
+                            <div class="clicker-animation">
+                                <i class="fas fa-snowflake"></i>
+                                <i class="fas fa-bolt"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span>КЛИКНУТЬ!</span>
+                        </button>
+                        <div class="clicker-bonus-info">
+                            <p><i class="fas fa-gift"></i> Каждый 15-й клик даёт бонус!</p>
+                        </div>
+                    </div>
+                    <div class="clicker-upgrades">
+                        <h3>Улучшения кликера:</h3>
+                        <div class="upgrades-grid">
+                            <div class="upgrade-card">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <h4>Автокликер</h4>
+                                <p>5 кликов/сек</p>
+                                <button class="btn-upgrade" data-cost="1000">
+                                    Купить за 1000 WEB
+                                </button>
+                            </div>
+                            <div class="upgrade-card">
+                                <i class="fas fa-bolt"></i>
+                                <h4>Усиление ×2</h4>
+                                <p>Удвойте доход</p>
+                                <button class="btn-upgrade" data-cost="5000">
+                                    Купить за 5000 WEB
+                                </button>
+                            </div>
+                            <div class="upgrade-card">
+                                <i class="fas fa-gem"></i>
+                                <h4>Алмазный буст</h4>
+                                <p>+1 алмаз за 10 кликов</p>
+                                <button class="btn-upgrade" data-cost="200" data-diamond="true">
+                                    Купить за 200 💎
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NFT Shop -->
+        <section id="shop" class="shop-section">
+            <div class="section-header">
+                <h2><i class="fas fa-shopping-cart"></i> Зимняя Коллекция NFT</h2>
+                <p>Коллекционные зимние NFT с уникальными свойствами</p>
+            </div>
+            <div class="shop-controls">
+                <div class="currency-selector">
+                    <button class="currency-btn active" data-currency="webcoin">
+                        <i class="fas fa-coins"></i> WEBCOIN
+                    </button>
+                    <button class="currency-btn" data-currency="diamond">
+                        <i class="fas fa-gem"></i> Алмазы
+                    </button>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Поиск NFT..." id="nft-search">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            <div class="nft-grid" id="nft-grid">
+                <!-- NFT карточки будут загружены через JavaScript -->
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games" class="games-section">
+            <div class="section-header">
+                <h2><i class="fas fa-gamepad"></i> Игровой Центр</h2>
+                <p>Играйте и выигрывайте WEBCOIN и алмазы!</p>
+            </div>
+            <div class="games-grid">
+                <div class="game-card" onclick="startGame('slots')">
+                    <div class="game-icon">
+                        <i class="fas fa-dice"></i>
+                    </div>
+                    <h3>Зимние Слоты</h3>
+                    <p>Ставка: 10 WEB / 5 💎</p>
+                    <div class="game-stats">
+                        <span><i class="fas fa-trophy"></i> Джекпот: 200 WEB</span>
+                    </div>
+                    <button class="game-btn">Играть</button>
+                </div>
+                <div class="game-card" onclick="startGame('roulette')">
+                    <div class="game-icon">
+                        <i class="fas fa-roulette"></i>
+                    </div>
+                    <h3>Снежная Рулетка</h3>
+                    <p>Ставка: 5 WEB / 3 💎</p>
+                    <div class="game-stats">
+                        <span><i class="fas fa-chart-line"></i> Шанс: 1 к 3</span>
+                    </div>
+                    <button class="game-btn">Играть</button>
+                </div>
+                <div class="game-card" onclick="startGame('lottery')">
+                    <div class="game-icon">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <h3>Новогодняя Лотерея</h3>
+                    <p>Билет: 50 WEB</p>
+                    <div class="game-stats">
+                        <span><i class="fas fa-gift"></i> Приз: 1000 WEB</span>
+                    </div>
+                    <button class="game-btn">Играть</button>
+                </div>
+                <div class="game-card" onclick="startGame('fight')">
+                    <div class="game-icon">
+                        <i class="fas fa-snowflake"></i>
+                    </div>
+                    <h3>Снежный Бой</h3>
+                    <p>PvP игра 20 WEB</p>
+                    <div class="game-stats">
+                        <span><i class="fas fa-users"></i> Онлайн: 24</span>
+                    </div>
+                    <button class="game-btn">Играть</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section id="stats" class="stats-section">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-line"></i> Статистика</h2>
+                <p>Ваши достижения и прогресс</p>
+            </div>
+            <div class="stats-container">
+                <div class="stats-card">
+                    <h3>📊 Ваша статистика</h3>
+                    <div class="stats-list">
+                        <div class="stat-item">
+                            <span>Общий баланс:</span>
+                            <span id="user-balance">0.00 WEB</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Алмазы:</span>
+                            <span id="user-diamonds">0 💎</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Всего кликов:</span>
+                            <span id="user-total-clicks">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Выиграно игр:</span>
+                            <span id="user-games-won">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>NFT в инвентаре:</span>
+                            <span id="user-nft-count">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Рефералов:</span>
+                            <span id="user-referrals">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <h3>🏆 Топ игроков</h3>
+                    <div class="top-players" id="top-players">
+                        <!-- Топ игроков загрузится через JS -->
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <h3>📈 Прогресс ивента</h3>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 50%"></div>
+                        </div>
+                        <p>Зимний ивент: 50% завершено</p>
+                        <div class="event-quests">
+                            <div class="quest">
+                                <input type="checkbox" checked>
+                                <span>1000 кликов (1000 WEB)</span>
+                            </div>
+                            <div class="quest">
+                                <input type="checkbox" checked>
+                                <span>Купить 5 NFT (Легендарный NFT)</span>
+                            </div>
+                            <div class="quest">
+                                <input type="checkbox">
+                                <span>Пригласить 3 друзей (5000 💎)</span>
+                            </div>
+                            <div class="quest">
+                                <input type="checkbox">
+                                <span>Выиграть 10 игр (Мифический NFT)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="profile-section">
+            <div class="section-header">
+                <h2><i class="fas fa-user"></i> Ваш Профиль</h2>
+                <p>Управление аккаунтом и настройки</p>
+            </div>
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h3 id="profile-username">Гость</h3>
+                            <p>ID: <span id="profile-id">Не авторизован</span></p>
+                        </div>
+                    </div>
+                    <div class="profile-details">
+                        <div class="detail">
+                            <span>Реферальный код:</span>
+                            <code id="referral-code">WEB000000</code>
+                            <button class="btn-copy" onclick="copyReferralCode()">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="detail">
+                            <span>Дата регистрации:</span>
+                            <span id="registration-date">--.--.----</span>
+                        </div>
+                        <div class="detail">
+                            <span>Последняя активность:</span>
+                            <span id="last-active">--:--</span>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button class="btn-action" onclick="showInventory()">
+                            <i class="fas fa-box"></i> Инвентарь
+                        </button>
+                        <button class="btn-action" onclick="showTransfer()">
+                            <i class="fas fa-exchange-alt"></i> Переводы
+                        </button>
+                        <button class="btn-action" onclick="showSupport()">
+                            <i class="fas fa-headset"></i> Поддержка
+                        </button>
+                    </div>
+                </div>
+                <div class="inventory-card">
+                    <h3>🎒 Ваш инвентарь</h3>
+                    <div class="inventory-grid" id="inventory-grid">
+                        <!-- Инвентарь загрузится через JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <span class="logo-w">W</span>
+                        <span class="logo-text">WEBCOIN</span>
+                    </div>
+                    <p class="footer-description">
+                        Зимняя крипто-платформа для заработка и развлечений.<br>
+                        © 2026 WebCoin Team. Все права защищены.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h4>Навигация</h4>
+                    <a href="#home">Главная</a>
+                    <a href="#clicker">Кликер</a>
+                    <a href="#shop">Магазин NFT</a>
+                    <a href="#games">Игры</a>
+                    <a href="#stats">Статистика</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Помощь</h4>
+                    <a href="#" onclick="showSupport()">Поддержка</a>
+                    <a href="#" onclick="showRules()">Правила</a>
+                    <a href="#" onclick="showFAQ()">FAQ</a>
+                    <a href="#" onclick="showAbout()">О проекте</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link telegram">
+                            <i class="fab fa-telegram"></i> Telegram
+                        </a>
+                        <a href="#" class="social-link support">
+                            <i class="fas fa-headset"></i> @dompelil
+                        </a>
+                        <a href="mailto:support@webcoin.com" class="social-link email">
+                            <i class="fas fa-envelope"></i> support@webcoin.com
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Курс WEBCOIN: 1 WEB = 0.0023₽ | 1 алмаз = 0.1 WEB</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Modals -->
+    <div id="inventory-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('inventory-modal')">&times;</span>
+            <h2>🎒 Полный инвентарь</h2>
+            <div id="full-inventory"></div>
+        </div>
+    </div>
+
+    <div id="transfer-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('transfer-modal')">&times;</span>
+            <h2>💰 Перевод средств</h2>
+            <div class="transfer-form">
+                <div class="form-group">
+                    <label>Тип актива:</label>
+                    <select id="transfer-type">
+                        <option value="webcoin">WEBCOIN</option>
+                        <option value="diamond">Алмазы</option>
+                        <option value="nft">NFT</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>ID получателя:</label>
+                    <input type="number" id="receiver-id" placeholder="Введите ID пользователя">
+                </div>
+                <div class="form-group">
+                    <label>Сумма/Предмет:</label>
+                    <input type="number" id="transfer-amount" placeholder="Сумма">
+                    <select id="nft-select" style="display: none;">
+                        <option value="">Выберите NFT</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="processTransfer()">Отправить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification System -->
+    <div id="notification-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
